@@ -10,9 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.className='js'</script>
 <style>
-:root{--bg:#05080c;--bgrgb:5,8,12;--accent-ink:#04121a;--rainhead:#e8fbff;--rainop:.42;--card:rgba(10,16,23,.78);--ink:#e6edf3;--muted:#8d9cab;--line:#1c2936;--accent:#38d6ff;--ok:#3ee0a5;--warn:#ffb454;
+:root{--bg:#05080c;--bgrgb:5,8,12;--g1:#38d6ff;--g2:#b794ff;--g3:#3ee0a5;--g4:#ffb454;--glowc:56,214,255;--accent-ink:#04121a;--rainhead:#e8fbff;--rainop:.85;--card:rgba(10,16,23,.78);--ink:#dfeaf5;--muted:#9db3c8;--line:#1c2936;--accent:#38d6ff;--ok:#3ee0a5;--warn:#ffb454;
 --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
-:root[data-theme="light"]{--bg:#eef3f7;--bgrgb:238,243,247;--accent-ink:#ffffff;--rainhead:#08306e;--rainop:.3;--card:rgba(255,255,255,.85);--ink:#0f1b26;--muted:#52616f;--line:#cbd6df;--accent:#0b63e5;--ok:#0d8a5c;--warn:#a35f00}
+:root[data-theme="light"]{--bg:#eef3f7;--bgrgb:238,243,247;--accent-ink:#ffffff;--rainhead:#08306e;--rainop:.3;--card:rgba(255,255,255,.85);--ink:#0f1b26;--muted:#52616f;--line:#cbd6df;--accent:#0b63e5;--ok:#0d8a5c;--warn:#a35f00;--g1:#0b63e5;--g2:#7c3aed;--g3:#0d8a5c;--g4:#b45309;--glowc:11,99,229}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -26,7 +26,8 @@ a{color:var(--accent)}
 .aur i:nth-child(3){--g:rgba(62,224,165,.17);left:26vw;bottom:-26vmax;animation-duration:38s}
 @keyframes drift2{to{transform:translate(8vmax,6vmax) scale(1.15)}}
 :root[data-theme="light"] .aur{opacity:.4}
-.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 80% at 50% 45%,rgba(var(--bgrgb),.82) 0%,rgba(var(--bgrgb),.5) 60%,rgba(var(--bgrgb),.12) 100%)}
+#spark{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 80% at 50% 45%,rgba(var(--bgrgb),.66) 0%,rgba(var(--bgrgb),.34) 60%,rgba(var(--bgrgb),.05) 100%)}
 .page{position:relative;z-index:1}
 .wrap{max-width:1160px;margin:0 auto;padding:0 1.5rem}
 header.top{position:sticky;top:0;z-index:5;background:rgba(var(--bgrgb),.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -48,7 +49,7 @@ header.top nav a:hover{color:var(--accent)}
 .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn.primary:hover{box-shadow:0 0 24px rgba(56,214,255,.45)}
-.photoCol{display:flex;flex-direction:column;align-items:center;gap:1.6rem}
+.photoCol{display:flex;flex-direction:column;align-items:center;gap:3.4rem}
 .hint{margin:0;color:var(--muted);font:400 .82rem var(--mono)}
 .photo{position:relative;width:min(100%,320px);aspect-ratio:3/4;border-radius:14px;background:#0c141c;overflow:hidden;box-shadow:0 0 60px rgba(56,214,255,.16)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
@@ -106,6 +107,45 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px sol
 #skip{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.45rem 1.2rem;font:500 .85rem var(--mono);cursor:pointer}
 #skip:hover{color:var(--accent);border-color:var(--accent)}
 body.intro-on{overflow:hidden}
+.grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:flow 9s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+h2{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 10s linear infinite;width:max-content;max-width:100%}
+.hl1{color:var(--g1);font-weight:500}.hl2{color:var(--g2);font-weight:500}.hl3{color:var(--g3);font-weight:500}.hl4{color:var(--g4);font-weight:500}
+.col h3{color:var(--c)}
+.col h3::before{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 10px transparent}}
+.col.now .card strong{color:var(--ok)}.col.next .card strong{color:var(--g1)}.col.goal .card strong{color:var(--g4)}
+.card p{color:var(--muted)}
+.edu .card:nth-child(1) strong{color:var(--g3)}.edu .card:nth-child(2) strong{color:var(--g1)}.edu .card:nth-child(3) strong{color:var(--g2)}.edu .card:nth-child(4) strong{color:var(--g4)}
+h3{color:var(--g1)}
+.ethic h3{color:var(--ok)}
+.chip{transition:transform .2s,box-shadow .2s}
+.chip:not(.on){color:var(--g2);border-color:rgba(167,139,250,.45)}
+.chip:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 0 18px rgba(var(--glowc),.35)}
+.btn.primary{background:linear-gradient(100deg,var(--g1),var(--g2));border-color:transparent}
+a.mail:hover{text-decoration:none;filter:brightness(1.25)}
+header.top nav a{position:relative}
+header.top nav a::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:100%;background:linear-gradient(90deg,var(--g1),var(--g2));transform:scaleX(0);transform-origin:left;transition:transform .25s}
+header.top nav a:hover::after{transform:scaleX(1)}
+.card{background:radial-gradient(240px circle at var(--mx,-300px) var(--my,-300px),rgba(var(--glowc),.17),transparent 70%),var(--card)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.95)}}
+.js .rv .card,.js .rv .chip{opacity:0}
+.js .rv.in .card,.js .rv.in .chip{opacity:1;animation:pop .7s both;animation-delay:calc(var(--i,0)*90ms)}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:45;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));transform-origin:left;transform:scaleX(0)}
+#glow{position:fixed;left:0;top:0;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(var(--glowc),.2),transparent 65%);z-index:0;pointer-events:none;will-change:transform}
+#trail{position:fixed;inset:0;width:100vw;height:100vh;z-index:40;pointer-events:none}
+.cform{display:grid;gap:1rem;margin:1.6rem 0 1.6rem;max-width:580px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
+.cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cform label{display:grid;gap:.4rem;font:500 .85rem var(--mono);color:var(--g2)}
+.cform input,.cform textarea{width:100%;background:rgba(var(--bgrgb),.6);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:.7rem .9rem;font:400 1rem var(--body);resize:vertical;transition:border-color .2s,box-shadow .2s}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--g1);box-shadow:0 0 0 3px rgba(var(--glowc),.2)}
+.cform button{justify-self:start;cursor:pointer;font:500 1rem var(--body)}
+.cbox>p{max-width:50ch}
+.cform button:disabled{opacity:.6;cursor:wait}
+#cstatus{margin:0;min-height:1.4em;font:500 .92rem var(--body)}
+#cstatus.ok{color:var(--ok)}#cstatus.err{color:var(--g4)}
+.cbox h3.sm{margin:1.4rem 0 0;color:var(--g1)}
+@media (max-width:900px){.cform .row2{grid-template-columns:1fr}}
 .js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
 .js .rv.in{opacity:1;transform:none}
 @media (max-width:900px){.bw{left:-16px;bottom:-34px;width:104px;height:104px}.bw.cb{display:none}.hero{grid-template-columns:1fr;gap:2.2rem;padding:3rem 0 4rem}.photoCol{order:-1;align-items:flex-start;padding-left:12px}.frame,.photo{width:210px}.split{grid-template-columns:1fr}.cols3{grid-template-columns:1fr}.two{grid-template-columns:1fr}.edu{grid-template-columns:1fr}}
@@ -115,6 +155,10 @@ body.intro-on{overflow:hidden}
 <canvas id="rain" aria-hidden="true"></canvas>
 <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="veil" aria-hidden="true"></div>
+<canvas id="spark" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
+<canvas id="trail" aria-hidden="true"></canvas>
 <div class="page">
 <header class="top"><div class="wrap">
   <a class="logo" href="#top">minhaz<span>.sec</span></a>
@@ -125,7 +169,7 @@ body.intro-on{overflow:hidden}
 <div class="wrap" id="top">
   <div class="hero">
     <div>
-      <h1>Minhaz Uddin Chowdhury</h1>
+      <h1 class="grad">Minhaz Uddin Chowdhury</h1>
       <p class="typed" id="typed" aria-label="Aspiring ethical hacker and cybersecurity student">Aspiring Ethical Hacker</p>
       <p class="sub">Learning to find security weaknesses the right way, so systems can be fixed before attackers find them.</p>
       <div class="btns">
@@ -140,9 +184,9 @@ body.intro-on{overflow:hidden}
   <section id="about" class="split rv">
     <h2>About me</h2>
     <div>
-      <p>I'm an aspiring ethical hacker and cybersecurity learner from Chattogram, Bangladesh. I enjoy learning new technology, solving problems and getting a little better every day.</p>
-      <p>I'm currently enrolled in an Ethical Hacking course at eShikhon.com. I'm studying networking now, and I'll move through the other parts of the course step by step.</p>
-      <p>My goal is to become a skilled ethical hacker and penetration tester and help make the digital world safer.</p>
+      <p>I'm an <span class="hl1">aspiring ethical hacker</span> and <span class="hl2">cybersecurity</span> learner from <span class="hl4">Chattogram, Bangladesh</span>. I enjoy learning new technology, solving problems and getting a little better every day.</p>
+      <p>I'm currently enrolled in an <span class="hl3">Ethical Hacking course at eShikhon.com</span>. I'm studying <span class="hl1">networking</span> now, and I'll move through the other parts of the course step by step.</p>
+      <p>My goal is to become a <span class="hl2">skilled ethical hacker and penetration tester</span> and help make the digital world <span class="hl3">safer</span>.</p>
     </div>
   </section>
 
@@ -195,8 +239,19 @@ body.intro-on{overflow:hidden}
   <section id="contact" class="split rv">
     <h2>Contact</h2>
     <div class="cbox"><div class="bw cb" aria-hidden="true"><svg class="badge" viewBox="0 0 200 200"><defs><path id="c2" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#c2" textLength="486" lengthAdjust="spacing">say hello • send an email • let’s talk • </textPath></text></svg><span>@</span></div>
-      <p>Want to talk about cybersecurity or learning paths? Send me an email.</p>
-      <p><a class="mail" href="mailto:sonofborhan7@gmail.com">sonofborhan7@gmail.com</a></p>
+      <p>Want to talk about cybersecurity or learning paths? Write your message below and it will come straight to my email, or email me directly.</p>
+      <h3 class="sm">Send me a message</h3>
+      <form id="cform" class="cform" novalidate>
+        <div class="row2">
+          <label>Your name<input type="text" name="name" maxlength="80" autocomplete="name" required></label>
+          <label>Your email<input type="email" name="email" maxlength="120" autocomplete="email" required></label>
+        </div>
+        <label>Message<textarea name="message" rows="5" maxlength="2000" required></textarea></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <button class="btn primary" type="submit" id="csend">Send message</button>
+        <p id="cstatus" role="status" aria-live="polite"></p>
+      </form>
+      <p><a class="mail grad" href="mailto:sonofborhan7@gmail.com">sonofborhan7@gmail.com</a></p>
       <p>Based in Chandanaish, Chattogram, Bangladesh.</p>
       <div class="btns"><a class="btn" href="https://www.linkedin.com/in/m-a-minhaz-uddin-chowdhury-3a884b449/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
     </div>
@@ -215,10 +270,14 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 var seen=false;try{seen=sessionStorage.getItem('introSeen')}catch(e){}
 if(!rm&&!seen){
   var o=document.createElement('div');o.id='intro';o.setAttribute('role','dialog');o.setAttribute('aria-label','Introduction');
-  o.innerHTML='<div><p class="hi cur" id="ih"></p><p class="nm" id="inm"></p></div><button type="button" id="skip">Skip</button>';
+  o.innerHTML='<div><p class="hi cur" id="ih"></p><p class="nm grad" id="inm"></p></div><button type="button" id="skip">Skip</button>';
   document.body.appendChild(o);document.body.classList.add('intro-on');
+  /* always start at the very top (photo section) after the intro */
+  try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  window.scrollTo(0,0);
+  addEventListener('load',function(){if(!done)window.scrollTo(0,0)});
   var done=false;
-  var end=function(){if(done)return;done=true;o.classList.add('out');document.body.classList.remove('intro-on');
+  var end=function(){if(done)return;done=true;window.scrollTo({top:0,left:0,behavior:'instant'});o.classList.add('out');document.body.classList.remove('intro-on');
     try{sessionStorage.setItem('introSeen','1')}catch(e){}setTimeout(function(){o.remove()},900)};
   o.addEventListener('click',end);document.addEventListener('keydown',function(e){if(e.key==='Escape')end()});
   var typeInto=function(el,txt,speed,cb){var i=0;(function n(){if(done)return;i++;el.textContent=txt.slice(0,i);
@@ -230,11 +289,35 @@ if(!rm&&!seen){
 
 /* typing roles */
 var roles=['Aspiring Ethical Hacker','Cybersecurity Student','Python Beginner','Future Penetration Tester'],el=document.getElementById('typed');
-if(!rm){var ri=0,ci=0,del=false;(function tick(){
+if(!rm){var ri=0,ci=0,del=false,rc=['var(--g1)','var(--g3)','var(--g4)','var(--g2)'];el.style.color=rc[0];(function tick(){
   var w=roles[ri];ci+=del?-1:1;el.textContent=w.slice(0,ci);
   var t=del?35:75;
-  if(!del&&ci===w.length){del=true;t=1700}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;t=350}
+  if(!del&&ci===w.length){del=true;t=1700}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;el.style.color=rc[ri];t=350}
   setTimeout(tick,t);})();}
+
+/* stagger, scroll bar, card spotlight */
+document.querySelectorAll('.col,.chips,.edu').forEach(function(g){Array.prototype.forEach.call(g.children,function(c,i){c.style.setProperty('--i',i)})});
+var prog=document.getElementById('prog');
+function onScroll(){var m=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.card');if(c){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}});
+
+/* contact form (sends to email through FormSubmit) */
+var cf=document.getElementById('cform');
+if(cf){cf.addEventListener('submit',function(e){
+  e.preventDefault();
+  var fd=new FormData(cf),st=document.getElementById('cstatus'),bt=document.getElementById('csend');
+  if(fd.get('_honey'))return;
+  var d={name:(fd.get('name')||'').trim(),email:(fd.get('email')||'').trim(),message:(fd.get('message')||'').trim(),_subject:'New message from your portfolio website',_template:'table'};
+  function say(t,c){st.textContent=t;st.className=c}
+  if(!d.name||!d.message||!/^\S+@\S+\.\S+$/.test(d.email)){say('Please enter your name, a valid email and a message.','err');return}
+  bt.disabled=true;bt.textContent='Sending...';say('','');
+  fetch('https://formsubmit.co/ajax/sonofborhan7@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+    .then(function(r){return r.json()})
+    .then(function(j){if(j&&(j.success===true||j.success==='true')){say('Thank you! Your message was sent. I will reply to your email soon.','ok');cf.reset()}else{throw new Error('fail')}})
+    .catch(function(){say('Sorry, the message could not be sent. Please email me directly at sonofborhan7@gmail.com.','err')})
+    .then(function(){bt.disabled=false;bt.textContent='Send message'});
+})}
 
 /* scroll reveal */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
@@ -269,17 +352,38 @@ var chars='01{}<>/#$%&=+*;:ABCDEF0123456789'.split('');
 function colors(){var cs=getComputedStyle(document.documentElement);return{bg:cs.getPropertyValue('--bgrgb').trim(),head:cs.getPropertyValue('--rainhead').trim(),light:root.getAttribute('data-theme')==='light'}}
 var C=colors();
 function fresh(c,first){c.y=first?-Math.random()*50:-Math.random()*15;c.s=.35+Math.random()*1.05;c.h=185+Math.random()*85;c.a=.4+Math.random()*.6}
+var sc=document.getElementById('spark'),sx=sc.getContext('2d'),stars=[];
+function initSpark(){
+  var d=Math.min(window.devicePixelRatio||1,2);sc.width=W*d;sc.height=H*d;sx.setTransform(d,0,0,d,0,0);
+  var n=Math.min(Math.round(W*H/15000),120);stars=[];
+  for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:.9+Math.random()*1.9,p:Math.random()*6.28,sp:.8+Math.random()*2,h:Math.random()<.65?190:Math.random()<.5?265:160,vy:.03+Math.random()*.12});
+}
+function drawSpark(t){
+  sx.clearRect(0,0,W,H);
+  for(var i=0;i<stars.length;i++){var st=stars[i];
+    var a=(Math.sin(t/1000*st.sp+st.p)+1)/2;a=a*a;
+    st.y-=st.vy;if(st.y<-10){st.y=H+10;st.x=Math.random()*W}
+    var col=C.light?'hsl('+st.h+',90%,38%)':'hsl('+st.h+',100%,'+(70+a*20)+'%)';
+    sx.globalAlpha=Math.min(1,.15+a*.95);sx.fillStyle=col;sx.strokeStyle=col;
+    if(glowOn){sx.shadowBlur=12;sx.shadowColor=col}
+    var r=st.r*(.6+a*.9);
+    sx.beginPath();sx.arc(st.x,st.y,r,0,6.283);sx.fill();
+    if(st.r>1.9&&a>.55){var L2=r*5;sx.lineWidth=1;sx.beginPath();sx.moveTo(st.x-L2,st.y);sx.lineTo(st.x+L2,st.y);sx.moveTo(st.x,st.y-L2);sx.lineTo(st.x,st.y+L2);sx.stroke()}
+  }
+  sx.globalAlpha=1;sx.shadowBlur=0;
+}
 function init(){
   var d=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
   ctx.fillStyle='rgb('+C.bg+')';ctx.fillRect(0,0,W,H);
   cols=Math.ceil(W/fs);glowOn=W>700;col=[];
   for(var i=0;i<cols;i++){var c={};fresh(c,true);col.push(c)}
+  initSpark();initTrail();
 }
 function step(t){
   if(!document.hidden&&t-last>45){last=t;
     ctx.fillStyle='rgba('+C.bg+',.1)';ctx.fillRect(0,0,W,H);
     ctx.font=fs+'px "IBM Plex Mono",monospace';
-    var L=C.light?34:60;
+    var L=C.light?34:66;
     for(var i=0;i<cols;i++){
       var c=col[i],x=i*fs,y=Math.round(c.y)*fs;
       var near=Math.max(0,1-Math.abs(x-mouseX)/170);
@@ -293,10 +397,29 @@ function step(t){
     }
     ctx.globalAlpha=1;ctx.shadowBlur=0;
   }
+  if(!document.hidden){drawSpark(t);drawTrail();moveGlow()}
   requestAnimationFrame(step);
 }
 addEventListener('pointermove',function(e){mouseX=e.clientX});
 addEventListener('pointerleave',function(){mouseX=-999});
+/* mouse trail, click burst, cursor glow */
+var tc=document.getElementById('trail'),tx=tc.getContext('2d'),parts=[],lpx=0,lpy=0,hueT=180;
+var gl=document.getElementById('glow'),gx=-500,gy=-500,gtx=-500,gty=-500;
+function initTrail(){var d=Math.min(window.devicePixelRatio||1,2);tc.width=W*d;tc.height=H*d;tx.setTransform(d,0,0,d,0,0)}
+function spawn(x,y,n,spd){for(var i=0;i<n;i++){var a=Math.random()*6.283,v=Math.random()*spd;
+  parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.2,life:0,max:40+Math.random()*35,h:hueT+Math.random()*60,r:1.6+Math.random()*2.8})}
+  if(parts.length>320)parts.splice(0,parts.length-320)}
+addEventListener('pointermove',function(e){hueT=(hueT+3)%360;gtx=e.clientX;gty=e.clientY;
+  var dx=e.clientX-lpx,dy=e.clientY-lpy;if(dx*dx+dy*dy>9){spawn(e.clientX,e.clientY,2,1.2);lpx=e.clientX;lpy=e.clientY}});
+addEventListener('pointerdown',function(e){gtx=e.clientX;gty=e.clientY;spawn(e.clientX,e.clientY,32,5.5)});
+function drawTrail(){
+  tx.clearRect(0,0,W,H);tx.globalCompositeOperation=C.light?'source-over':'lighter';
+  for(var i=parts.length-1;i>=0;i--){var p=parts[i];p.life++;if(p.life>p.max){parts.splice(i,1);continue}
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.vx*=.98;var a=1-p.life/p.max;
+    tx.globalAlpha=a;tx.fillStyle='hsl('+p.h+',100%,'+(C.light?42:62)+'%)';tx.beginPath();tx.arc(p.x,p.y,p.r*a+.4,0,6.283);tx.fill()}
+  tx.globalAlpha=1;tx.globalCompositeOperation='source-over';
+}
+function moveGlow(){gx+=(gtx-gx)*.12;gy+=(gty-gy)*.12;gl.style.transform='translate('+(gx-200)+'px,'+(gy-200)+'px)'}
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(init,200)});
 init();requestAnimationFrame(step);
 })();
